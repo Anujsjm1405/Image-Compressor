@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Compressor | Glassmorphism UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="app-container">
+        <!-- Top Header for Website Name -->
+        <header class="app-header">
+            <h1 class="logo-text">ImPress</h1>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <div class="workflow-wrapper">
+                
+                <!-- Compression Component -->
+                <div class="workspace-card glass-card">
+                    <div class="card-header">
+                        <h2>Compress Image</h2>
+                    </div>
+                    
+                    <div class="upload-container">
+                        <div class="upload-box glass-card" id="upload-box">
+                            <input type="file" id="file-input" accept="image/jpeg, image/png, image/webp" hidden>
+                            <div class="upload-content">
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                </svg>
+                                <h3>Drag & Drop</h3>
+                                <p>or <span class="browse-btn" id="browse-btn">browse files</span></p>
+                                <p class="file-name" id="file-name"></p>
+                            </div>
+                        </div>
+
+                        <div class="settings-box">
+                            <div class="slider-header">
+                                <h4>Quality</h4>
+                                <span id="quality-val" class="badge">50%</span>
+                            </div>
+                            <input type="range" id="quality" min="1" max="100" value="50" class="slider">
+                            
+                            <button class="btn-primary" id="compress-btn" disabled>
+                                <span>Compress Now</span>
+                                <div class="spinner" id="spinner"></div>
+                            </button>
+                            
+                            <div class="progress-container" id="progress-container">
+                                <div class="progress-bar" id="progress-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview Area -->
+                <div class="preview-area fade-hidden" id="preview-area">
+                    <div class="preview-card glass-card">
+                        <div class="card-badge original-badge">Original</div>
+                        <div class="img-container">
+                            <img id="original-img" src="" alt="Original Preview">
+                        </div>
+                        <div class="stats">
+                            <div class="stat-item">
+                                <span class="label">Size</span>
+                                <span class="value" id="orig-size">0 KB</span>
+                            </div>
+                        </div>
+                    </div>
+    
+                    <div class="preview-card glass-card highlight-card">
+                        <div class="card-badge compressed-badge">Compressed</div>
+                        <div class="img-container">
+                            <img id="compressed-img" src="" alt="Compressed Preview">
+                        </div>
+                        <div class="stats">
+                            <div class="stat-item">
+                                <span class="label">Size</span>
+                                <span class="value" id="comp-size">0 KB</span>
+                            </div>
+                            <div class="stat-item highlighted">
+                                <span class="label">Saved</span>
+                                <span class="value" id="percent-saved">0%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="action-row">
+                            <a id="download-btn" class="btn-secondary" href="#" download="compressed_image.jpg">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20" style="margin-right: 8px; vertical-align: middle;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                Download Image
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: image-compressor
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: 3000

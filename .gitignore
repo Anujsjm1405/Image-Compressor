@@ -1,0 +1,11 @@
+node_modules/
+backend/uploads/
+backend/output/
+.DS_Store
+*.log
+cpp/compress_engine
+Dockerfile
+docker-compose.yml
+render.yaml.old
+dpkg.txt
+find_cv.log
